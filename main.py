@@ -11,9 +11,13 @@ def multiply(a, b):
 
 
 def divide(a, b):
-    if b == 0:
-        return "Error: Division by zero is not allowed."
-    return a / b
+    # feature-improvement: use a try/except block for robust error handling
+    try:
+        if b == 0:
+            raise ValueError("Divisor must not be zero.")
+        return round(a / b, 2)
+    except ValueError as e:
+        return f"Math Error: {e}"
 
 
 def calculator():
