@@ -11,13 +11,17 @@ def multiply(a, b):
 
 
 def divide(a, b):
-    # feature-addition: added explicit zero-check with a custom message
+    # Resolved: combined zero-check warning (feature-addition) with
+    # try/except error handling and rounded result (feature-improvement)
     if b == 0:
         print("Warning: Cannot divide by zero. Please enter a non-zero divisor.")
         return None
-    result = a / b
-    print(f"Division result: {a} / {b} = {result:.4f}")
-    return result
+    try:
+        result = round(a / b, 2)
+        print(f"Division result: {a} / {b} = {result}")
+        return result
+    except Exception as e:
+        return f"Math Error: {e}"
 
 
 def calculator():
