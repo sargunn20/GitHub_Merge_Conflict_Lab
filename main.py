@@ -11,9 +11,13 @@ def multiply(a, b):
 
 
 def divide(a, b):
+    # feature-addition: added explicit zero-check with a custom message
     if b == 0:
-        return "Error: Division by zero is not allowed."
-    return a / b
+        print("Warning: Cannot divide by zero. Please enter a non-zero divisor.")
+        return None
+    result = a / b
+    print(f"Division result: {a} / {b} = {result:.4f}")
+    return result
 
 
 def calculator():
@@ -51,7 +55,8 @@ def calculator():
         elif operation == "divide":
             result = divide(a, b)
 
-        print(f"Result: {result}")
+        if result is not None:
+            print(f"Result: {result}")
         print()
 
 
